@@ -1,0 +1,11 @@
+node_modules
+.next
+.DS_Store
+*.log
+tsconfig.tsbuildinfo
+docs
+
+# Litter from local shell hooks misinterpreting Windows paths
+C:UsersClaude.claudeclaude-notify-signalsnotification
+C:UsersClaude.claudeclaude-notify-signalspermission
+C:UsersClaude.claudeclaude-notify-signalsstop

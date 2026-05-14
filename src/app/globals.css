@@ -1,0 +1,142 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Warm appetizing SaaS palette — deep saffron + cream + charcoal */
+    --background: 36 40% 98%;
+    --foreground: 24 20% 12%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 24 20% 12%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 24 20% 12%;
+
+    --primary: 16 82% 48%;             /* deep paprika red */
+    --primary-foreground: 36 40% 98%;
+
+    --secondary: 30 45% 94%;
+    --secondary-foreground: 24 20% 20%;
+
+    --muted: 30 30% 94%;
+    --muted-foreground: 24 10% 42%;
+
+    --accent: 36 90% 56%;              /* saffron */
+    --accent-foreground: 24 25% 14%;
+
+    --destructive: 0 72% 52%;
+    --destructive-foreground: 0 0% 100%;
+
+    --success: 152 58% 38%;
+    --success-foreground: 0 0% 100%;
+
+    --warning: 36 90% 50%;
+    --warning-foreground: 24 25% 14%;
+
+    --border: 30 20% 90%;
+    --input: 30 20% 90%;
+    --ring: 16 82% 48%;
+
+    --radius: 0.75rem;
+
+    --brand-saffron: 36 90% 56%;
+    --brand-paprika: 16 82% 48%;
+    --brand-cream: 36 55% 96%;
+    --brand-charcoal: 24 20% 14%;
+
+    --font-sans: "Inter", system-ui, sans-serif;
+    --font-display: "Plus Jakarta Sans", "Inter", system-ui, sans-serif;
+  }
+
+  .dark {
+    --background: 24 16% 8%;
+    --foreground: 36 30% 96%;
+    --card: 24 16% 11%;
+    --card-foreground: 36 30% 96%;
+    --popover: 24 16% 11%;
+    --popover-foreground: 36 30% 96%;
+    --primary: 16 82% 54%;
+    --primary-foreground: 24 16% 8%;
+    --secondary: 24 14% 16%;
+    --secondary-foreground: 36 30% 96%;
+    --muted: 24 14% 16%;
+    --muted-foreground: 36 10% 70%;
+    --accent: 36 90% 56%;
+    --accent-foreground: 24 16% 8%;
+    --border: 24 14% 20%;
+    --input: 24 14% 20%;
+    --ring: 16 82% 54%;
+  }
+
+  * {
+    border-color: hsl(var(--border));
+  }
+  body {
+    background-color: hsl(var(--background));
+    color: hsl(var(--foreground));
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+  h1, h2, h3, h4 { font-family: var(--font-display); letter-spacing: -0.015em; }
+}
+
+/* Device frame for customer app */
+.device-frame {
+  width: 390px;
+  height: 780px;
+  border-radius: 48px;
+  background: #0d0d0f;
+  padding: 14px;
+  box-shadow:
+    0 40px 80px -30px rgba(0,0,0,0.45),
+    0 18px 40px -20px rgba(0,0,0,0.35),
+    inset 0 0 0 2px rgba(255,255,255,0.06);
+  position: relative;
+}
+.device-screen {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 36px;
+  overflow: hidden;
+  background: hsl(var(--background));
+}
+.device-notch {
+  position: absolute;
+  top: 18px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 110px;
+  height: 28px;
+  background: #0d0d0f;
+  border-radius: 20px;
+  z-index: 40;
+}
+
+/* Thin scrollbars inside the device */
+.device-screen ::-webkit-scrollbar { width: 4px; height: 4px; }
+.device-screen ::-webkit-scrollbar-thumb { background: rgba(0,0,0,0.15); border-radius: 4px; }
+
+/* Subtle grid for hero */
+.bg-grid {
+  background-image:
+    linear-gradient(hsl(var(--border)) 1px, transparent 1px),
+    linear-gradient(90deg, hsl(var(--border)) 1px, transparent 1px);
+  background-size: 40px 40px;
+  mask-image: radial-gradient(ellipse at center, black 40%, transparent 70%);
+}
+
+/* Shimmer utility */
+.shimmer-text {
+  background: linear-gradient(90deg, hsl(var(--foreground)) 0%, hsl(var(--primary)) 50%, hsl(var(--foreground)) 100%);
+  background-size: 200% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: shimmer 3s linear infinite;
+}
+
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { scrollbar-width: none; }
